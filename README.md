@@ -34,9 +34,14 @@ Cloudflare Pages, GitHub Pages ou n'importe quel hébergeur web.
 
 ## Points à savoir
 
-- **Formulaire de contact** (`contact.html`) : sur Webflow, l'envoi passait par
-  les serveurs de Webflow. Hors de Webflow il faut le brancher sur un autre
-  service (Formspree, Netlify Forms, etc.).
+- **Formulaire de contact** (`contact.html`) : l'envoi passe par
+  [FormSubmit](https://formsubmit.co) (gratuit, sans compte), via
+  `js/contact-form.js`. Les messages arrivent à l'adresse indiquée dans
+  l'attribut `data-formsubmit` du formulaire (aspar-ducasse@orange.fr).
+  **Au tout premier envoi**, FormSubmit envoie un e-mail d'activation à cette
+  adresse : il faut cliquer sur le lien, sinon aucun message n'arrivera.
+  Pour ne pas laisser l'adresse dans le code, on peut ensuite la remplacer par
+  l'identifiant aléatoire que FormSubmit donne dans cet e-mail.
 - **Adobe Fonts (Typekit)** : le code Webflow charge un kit Adobe
   (`vqw1kwc`) qui n'est utilisé par aucun style ; il peut être retiré.
 - Les pages `savoir-faire-copy` et `travaux-copy` gardent leurs noms Webflow.

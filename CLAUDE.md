@@ -9,4 +9,5 @@ Static copy of a Webflow site. Plain HTML/CSS/JS, no build step.
   when editing markup, or animations break. Custom GSAP/Lenis/SplitType scripts are inline at the end of pages.
 - Header, footer and nav are duplicated in every page: change them in all 7 files.
 - Preview: `python3 -m http.server 8000`.
+- Contact form posts to FormSubmit (AJAX) via `js/contact-form.js`; recipient is `data-formsubmit` on the form.
 - Site content is in French.
