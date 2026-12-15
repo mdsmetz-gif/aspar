@@ -1,0 +1,128 @@
+/*
+ * Ajustements de proportions (titres, espacements, alignements, logo, pied de page).
+ * Ce fichier est chargé après le CSS Webflow et ne fait que corriger des tailles :
+ * le design, les couleurs et les animations restent ceux de Webflow.
+ */
+
+/* ---------- 1. Hiérarchie des titres ----------
+   Titre d'accueil le plus grand, puis grands titres de section, puis titres h2. */
+.home-hero-h1 {
+  font-size: clamp(3.25rem, 4.9vw, 4.5rem);   /* jusqu'à 72px, était 56px */
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.section_home-ph .hero-value-display-text {
+  font-size: clamp(2.75rem, 4.2vw, 3.75rem);  /* jusqu'à 60px, était 88px */
+}
+.section_home-reviews .banner-heading-top,
+.section_home-reviews .banner-heading-bottom {
+  font-size: clamp(3.25rem, 4.9vw, 4.5rem);   /* jusqu'à 72px, était 120px */
+}
+
+/* ---------- 2. Arbre animé de l'accueil ----------
+   L'animation Webflow élargit toujours le bloc de droite (40% -> 100%), mais l'image
+   reste entière, calée à droite, et ne passe plus sur le titre. Zone de défilement
+   divisée par deux (300vh -> 200vh). */
+.home-hero_component {
+  height: 200vh;
+}
+.home-hero_content-left {
+  z-index: 2;
+  max-width: 50rem;
+  justify-self: start !important;   /* aligné sur la marge des autres sections */
+  margin-left: max(5vw, calc((100vw - 80rem) / 2));
+  margin-right: 2rem;
+}
+.home-hero_content-right {
+  padding: 14vh 4vw 14vh 0;
+}
+.home-hero_image {
+  object-fit: contain;
+  object-position: right center;
+}
+
+/* ---------- 3. Espacements réguliers entre sections ---------- */
+.padding-section-huge {
+  padding-top: 7rem;         /* était 13rem */
+  padding-bottom: 7rem;
+}
+.is-footer .padding-section-xxlarge {
+  padding-top: 6rem;         /* pied de page, était 11rem */
+  padding-bottom: 6rem;
+}
+
+/* ---------- 4. Même marge gauche pour tous les blocs ---------- */
+.section_standard-layout .container-medium {
+  max-width: 80rem;          /* même largeur que les autres sections */
+}
+.section_home-reviews .banner-heading-wrapper {
+  margin-left: 0;
+}
+
+/* ---------- 5. Petits textes ---------- */
+.text-size-small {
+  font-size: .9375rem;       /* 15px, était 14px */
+}
+
+/* ---------- 7. Logo de l'en-tête ---------- */
+.navbar_logo-word-image.is-1 {
+  height: 4rem;              /* image recadrée : le logo est bien plus lisible */
+  max-width: none;
+  width: auto;
+}
+
+/* ---------- 8. Pied de page ---------- */
+.footer-logo-image {
+  font-size: 1.75rem;
+}
+.footer_contact-title {
+  font-size: 1.5rem;         /* était 36px */
+  line-height: 1.3;
+  margin-top: .5rem;
+}
+.footer_contact-title.is-2 {
+  padding-right: 0;
+}
+.footer_large-icon {
+  margin-left: 0;
+  width: auto;
+  height: 2rem;              /* icônes Email et Téléphone à la même taille */
+}
+
+/* ---------- Tablette ---------- */
+@media screen and (max-width: 991px) {
+  .home-hero_component { height: auto; }
+  .home-hero_content-right { padding: 0; }
+  .home-hero-h1 { font-size: 3.5rem; }
+  .section_home-ph .hero-value-display-text { font-size: 3rem; }
+  .section_home-reviews .banner-heading-top,
+  .section_home-reviews .banner-heading-bottom { font-size: 3.5rem; }
+  .padding-section-huge { padding-top: 6rem; padding-bottom: 6rem; }
+}
+
+/* ---------- Mobile ---------- */
+@media screen and (max-width: 767px) {
+  .home-hero-h1 { font-size: 2.75rem; }
+  .section_home-ph .hero-value-display-text { font-size: 2.25rem; }
+  .section_home-reviews .banner-heading-top,
+  .section_home-reviews .banner-heading-bottom { font-size: 2.75rem; }
+  .padding-section-huge,
+  .is-footer .padding-section-xxlarge { padding-top: 4rem; padding-bottom: 4rem; }
+  .navbar_logo-word-image.is-1 { height: 3.75rem; }
+  .home-hero_content-wrapper { padding-top: 7rem; }   /* le titre ne colle plus à l'en-tête */
+}
+
+@media screen and (max-width: 479px) {
+  .home-hero-h1 { font-size: 2.25rem; }
+  .section_home-ph .hero-value-display-text { font-size: 2rem; }
+  .section_home-reviews .banner-heading-top,
+  .section_home-reviews .banner-heading-bottom { font-size: 2.5rem; }
+
+  /* 6. Onglets « Expertise » : les 4 tiennent dans l'écran au lieu de déborder */
+  .home-services_button-list-wrapper { overflow: visible; }
+  .home-services_button-list { min-width: 0; width: 100%; }
+  .home-services_button { padding-left: .25rem; padding-right: .25rem; }
+  .home-services_button-text { font-size: .8125rem; }
+
+  .footer_contact-title { font-size: 1.375rem; }
+}
